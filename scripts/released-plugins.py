@@ -14,7 +14,13 @@ VERSION = re.compile(r"^v?\d[\w.+-]*$")
 def plugins(text):
     entries = json.loads(text).get("plugins") or []
 
-    return {entry["name"]: entry.get("source") for entry in entries if isinstance(entry, dict) and "name" in entry}
+    return {entry["name"]: entry for entry in entries if isinstance(entry, dict) and "name" in entry}
+
+
+def release_key(entry):
+    entry = entry if isinstance(entry, dict) else {}
+
+    return entry.get("source"), entry.get("version")
 
 
 def catalog_at(commit):
@@ -26,7 +32,14 @@ def catalog_at(commit):
     return plugins(result.stdout)
 
 
-def version(source):
+def version(entry):
+    source = entry.get("source")
+
+    if isinstance(source, str):
+        number = str(entry.get("version") or "").removeprefix("v")
+
+        return f"v{number}" if number else ""
+
     source = source if isinstance(source, dict) else {}
     ref = source.get("ref") or ""
     sha = source.get("sha") or ""
@@ -49,11 +62,11 @@ def main():
         print(f"error: {error}", file=sys.stderr)
         return 1
 
-    for name, source in sorted(after.items()):
-        if before.get(name) == source:
+    for name, entry in sorted(after.items()):
+        if release_key(before.get(name)) == release_key(entry):
             continue
 
-        tag = version(source)
+        tag = version(entry)
 
         if not tag:
             print(f"warning: {name} has no version ref or sha, no release made", file=sys.stderr)

@@ -13,6 +13,7 @@ PLUGIN_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 INSTALLATION = {"AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"}
 AUTHENTICATION = {"ON_INSTALL", "ON_USE"}
+SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 
 
 def text(value):
@@ -43,9 +44,51 @@ def check_path(label, path):
     return []
 
 
-def check_source(label, source):
+def manifest_version(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return None, f"{path.relative_to(ROOT)}: {error}"
+
+    return (data.get("version") if isinstance(data, dict) else None), None
+
+
+def check_local_source(label, source, version):
+    parts = Path(source).parts
+    directory = (ROOT / source).resolve()
+
+    if Path(source).is_absolute() or ".." in parts or not source.startswith("./"):
+        return [f"{label}: local source must start with './' and contain no '..'"]
+
+    if not directory.is_dir() or ROOT not in directory.parents:
+        return [f"{label}: local source {source} must be a directory inside the repository"]
+
+    if not isinstance(version, str) or not SEMVER.match(version):
+        return [f"{label}: version must be semver for a local source"]
+
+    errors = []
+    manifests = [directory / ".claude-plugin" / "plugin.json", directory / "plugin.json"]
+
+    for index, manifest in enumerate(manifests):
+        if index and not manifest.exists():
+            continue
+
+        found, problem = manifest_version(manifest)
+
+        if problem:
+            errors.append(f"{label}: {problem}")
+        elif found != version:
+            errors.append(f"{label}: {manifest.relative_to(ROOT)} version {found!r} differs from entry version {version!r}")
+
+    return errors
+
+
+def check_source(label, source, version=None):
+    if isinstance(source, str):
+        return check_local_source(label, source, version)
+
     if not isinstance(source, dict):
-        return [f"{label}: source must be an object"]
+        return [f"{label}: source must be an object or a './' path string"]
 
     kind = source.get("source")
     url = source.get("url")
@@ -87,7 +130,7 @@ def check_entry(client, entry, seen):
         errors.append(f"{label}: duplicate name")
     seen.add(name)
 
-    errors += check_source(label, entry.get("source"))
+    errors += check_source(label, entry.get("source"), entry.get("version"))
 
     if client == "claude" and not text(entry.get("description")):
         errors.append(f"{label}: description is required")
@@ -143,13 +186,23 @@ def sources(data):
     return {entry.get("name"): entry.get("source") for entry in entries}
 
 
+def versions(data):
+    plugins = data.get("plugins")
+    entries = [entry for entry in plugins if isinstance(entry, dict)] if isinstance(plugins, list) else []
+
+    return {entry.get("name"): entry.get("version") for entry in entries}
+
+
 def cross_check(claude, codex):
     left, right = sources(claude), sources(codex)
 
     if set(left) != set(right):
         return [f"catalogs list different plugins: {sorted(map(str, left))} vs {sorted(map(str, right))}"]
 
-    return [f"{name}: source differs between the catalogs" for name in left if left[name] != right[name]]
+    errors = [f"{name}: source differs between the catalogs" for name in left if left[name] != right[name]]
+    one, two = versions(claude), versions(codex)
+
+    return errors + [f"{name}: version differs between the catalogs" for name in left if one[name] != two[name]]
 
 
 def main():
