@@ -33,7 +33,8 @@ Then install a plugin from the plugin directory (`/plugins`).
 
 Plugins are not added by hand. A release in a plugin repository runs its CI, which opens a pull request here that adds or
 updates the plugin entry in both `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`, pinned to the
-release `ref` and `sha`. The catalog checks in this repository must pass before the pull request is merged.
+release `ref` and `sha`. A plugin from a private repository is instead copied into `plugins/<name>/` and listed with a
+local `./plugins/<name>` source and a `version`. The catalog checks in this repository must pass before the pull request is merged.
 
 When that pull request is merged, the Release workflow publishes a GitHub release for each added or updated plugin,
 tagged `<plugin>-<version>` (for example `ksef-cloud-v0.2.0`), with the pull request description as its notes. Pin `ref`

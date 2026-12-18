@@ -46,6 +46,12 @@ jobs:
         run: |
           jq -c '.plugins[] | {name, source}' .claude-plugin/marketplace.json | while read -r entry; do
             name=$(jq -r .name <<< "$entry")
+
+            if jq -e '.source | type == "string"' <<< "$entry" > /dev/null; then
+              npx -y @anthropic-ai/claude-code plugin validate --strict "$(jq -r .source <<< "$entry")"
+              continue
+            fi
+
             url=$(jq -r .source.url <<< "$entry")
             path=$(jq -r '.source.path // "."' <<< "$entry")
             ref=$(jq -r '.source.ref // empty' <<< "$entry")
