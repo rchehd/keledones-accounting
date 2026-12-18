@@ -1,0 +1,47 @@
+name: Release
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+    paths:
+      - .claude-plugin/marketplace.json
+      - .agents/plugins/marketplace.json
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    name: Release updated plugins
+    if: github.event.pull_request.merged
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Create a release for each updated plugin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python -B scripts/released-plugins.py "$BASE_SHA" > "$RUNNER_TEMP/released.txt"
+
+          while read -r plugin tag; do
+            if gh release view "$tag" > /dev/null 2>&1; then
+              echo "::notice::$tag already exists, skipped"
+              continue
+            fi
+
+            notes="$RUNNER_TEMP/$tag.md"
+            printf '%s\n\nMarketplace PR: %s\n' "${PR_BODY:-Updated $plugin.}" "$PR_URL" > "$notes"
+            gh release create "$tag" --target "$MERGE_SHA" --title "$tag" --notes-file "$notes"
+          done < "$RUNNER_TEMP/released.txt"

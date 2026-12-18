@@ -1,0 +1,10 @@
+{
+  "name": "keledones-accounting",
+  "owner": {
+    "name": "Roman Chekhaniuk"
+  },
+  "metadata": {
+    "description": "Plugins that connect AI agents to Polish accounting systems."
+  },
+  "plugins": []
+}

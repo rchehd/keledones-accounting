@@ -1,0 +1,50 @@
+name: Catalog
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    name: Validate catalogs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Check required files
+        run: |
+          missing=0
+
+          for file in README.md LICENSE assets/logo.svg assets/logo-dark.svg \
+            .claude-plugin/marketplace.json .agents/plugins/marketplace.json; do
+            if [ ! -s "$file" ]; then
+              echo "::error file=$file::Missing or empty: $file"
+              missing=1
+            fi
+          done
+
+          exit "$missing"
+      - name: Validate the catalogs
+        run: python -B scripts/validate-catalog.py
+      - name: Validate with Claude Code
+        run: |
+          # An empty catalog is only a warning, which --strict would turn into a failure.
+          if [ "$(jq '.plugins | length' .claude-plugin/marketplace.json)" -gt 0 ]; then
+            npx -y @anthropic-ai/claude-code plugin validate --strict .
+          else
+            npx -y @anthropic-ai/claude-code plugin validate .
+          fi
+      - name: Load with Codex
+        env:
+          CODEX_HOME: ${{ runner.temp }}/codex-home
+        run: |
+          mkdir -p "$CODEX_HOME"
+          npx -y @openai/codex plugin marketplace add . --json
