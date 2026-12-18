@@ -42,9 +42,43 @@ jobs:
           else
             npx -y @anthropic-ai/claude-code plugin validate .
           fi
-      - name: Load with Codex
+      - name: Validate each plugin at its pinned commit
+        run: |
+          jq -c '.plugins[] | {name, source}' .claude-plugin/marketplace.json | while read -r entry; do
+            name=$(jq -r .name <<< "$entry")
+            url=$(jq -r .source.url <<< "$entry")
+            path=$(jq -r '.source.path // "."' <<< "$entry")
+            ref=$(jq -r '.source.ref // empty' <<< "$entry")
+            sha=$(jq -r '.source.sha // empty' <<< "$entry")
+            checkout="$RUNNER_TEMP/plugins/$name"
+
+            git clone --quiet --filter=blob:none --no-checkout "$url" "$checkout"
+
+            if [ -n "$ref" ] && [ -n "$sha" ]; then
+              pinned=$(git -C "$checkout" rev-parse --verify --quiet "refs/tags/$ref^{commit}" ||
+                git -C "$checkout" rev-parse --verify --quiet "refs/remotes/origin/$ref^{commit}" || true)
+
+              if [ -z "$pinned" ]; then
+                echo "::error::$name: $ref is not a tag or branch of $url"
+                exit 1
+              fi
+
+              if [ "$pinned" != "$sha" ]; then
+                echo "::error::$name: $ref points to $pinned, not $sha"
+                exit 1
+              fi
+            fi
+
+            git -C "$checkout" checkout --quiet "${sha:-${ref:-HEAD}}"
+            npx -y @anthropic-ai/claude-code plugin validate --strict "$checkout/$path"
+          done
+      - name: Install with Codex
         env:
           CODEX_HOME: ${{ runner.temp }}/codex-home
         run: |
           mkdir -p "$CODEX_HOME"
           npx -y @openai/codex plugin marketplace add . --json
+
+          jq -r '.plugins[].name' .agents/plugins/marketplace.json | while read -r name; do
+            npx -y @openai/codex plugin add "$name@keledones-accounting"
+          done
