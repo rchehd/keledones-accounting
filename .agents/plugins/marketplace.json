@@ -3,5 +3,21 @@
   "interface": {
     "displayName": "Keledones Accounting"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "ksef-cloud",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/rchehd/ksef-connector.git",
+        "path": "plugins/ksef-cloud",
+        "ref": "v0.1.0",
+        "sha": "140e3eef1a2055b78b73e2418a9bf54ea0b6ca07"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
 }
