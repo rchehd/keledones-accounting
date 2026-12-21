@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ksef": {
+      "type": "http",
+      "url": "${user_config.worker_url}"
+    },
+    "ksef-setup": {
+      "type": "http",
+      "url": "https://ksef-deployment-wizard.keledones.workers.dev/mcp"
+    }
+  }
+}
