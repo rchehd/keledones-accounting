@@ -31,7 +31,7 @@ Cloudflare account, so your invoices and KSeF credentials stay with you.
 
 ## How to use
 
-[![Watch the walkthrough, 5 min](assets/demo-poster.png)](https://github.com/rchehd/keledones-accounting/blob/main/assets/ksef-cloud/ksef-connector-demo.mp4)
+**[Step-by-step guide with screenshots (PDF)](https://github.com/rchehd/keledones-accounting/blob/main/assets/ksef-cloud/ksef-connector-guide.pdf)**
 
 You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up) and a KSeF token or certificate for your
 company.
