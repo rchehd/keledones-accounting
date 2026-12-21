@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="-apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1F5673"/>
+    </marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#B97A2A"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="16" fill="#FFFFFF"/>
+
+  <rect x="340" y="30" width="280" height="80" rx="12" fill="#FBF1E3" stroke="#D99A43" stroke-width="2"/>
+  <text x="480" y="64" text-anchor="middle" font-size="18" font-weight="600" fill="#7A4E14">KSeF Connector setup</text>
+  <text x="480" y="89" text-anchor="middle" font-size="14" fill="#7A4E14">Keledones deployment wizard</text>
+
+  <rect x="30" y="205" width="220" height="90" rx="12" fill="#EAF2F6" stroke="#1F5673" stroke-width="2"/>
+  <text x="140" y="243" text-anchor="middle" font-size="19" font-weight="600" fill="#1F5673">Your chat</text>
+  <text x="140" y="270" text-anchor="middle" font-size="14" fill="#36586B">ChatGPT, Claude or Codex</text>
+
+  <rect x="330" y="170" width="300" height="290" rx="14" fill="#F6F9FB" stroke="#1F5673" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="480" y="443" text-anchor="middle" font-size="13" font-weight="600" fill="#1F5673">Your Cloudflare account</text>
+  <rect x="350" y="210" width="260" height="80" rx="10" fill="#1F5673"/>
+  <text x="480" y="244" text-anchor="middle" font-size="18" font-weight="600" fill="#FFFFFF">Your KSeF Worker</text>
+  <text x="480" y="269" text-anchor="middle" font-size="14" fill="#CFE3EC">connector and widgets</text>
+  <rect x="350" y="320" width="260" height="96" rx="10" fill="#FFFFFF" stroke="#1F5673" stroke-width="1.5"/>
+  <text x="480" y="352" text-anchor="middle" font-size="16" font-weight="600" fill="#1F5673">Database</text>
+  <text x="480" y="378" text-anchor="middle" font-size="13.5" fill="#36586B">KSeF credentials and invoices,</text>
+  <text x="480" y="397" text-anchor="middle" font-size="13.5" fill="#36586B">encrypted with AES-256-GCM</text>
+
+  <rect x="710" y="210" width="220" height="80" rx="12" fill="#FFFFFF" stroke="#1F5673" stroke-width="2"/>
+  <text x="820" y="244" text-anchor="middle" font-size="19" font-weight="600" fill="#1F5673">KSeF</text>
+  <text x="820" y="269" text-anchor="middle" font-size="13.5" fill="#36586B">Ministry of Finance</text>
+
+  <path d="M140 205 V70 H336" fill="none" stroke="#B97A2A" stroke-width="2" marker-end="url(#gold)"/>
+  <text x="156" y="42" font-size="13.5" fill="#7A4E14">1. Deploy once with</text>
+  <text x="156" y="60" font-size="13.5" fill="#7A4E14">your Cloudflare token</text>
+
+  <path d="M430 110 V206" fill="none" stroke="#B97A2A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#gold)"/>
+  <text x="418" y="138" text-anchor="end" font-size="13.5" fill="#7A4E14">2. Creates your</text>
+  <text x="418" y="156" text-anchor="end" font-size="13.5" fill="#7A4E14">Worker and database</text>
+
+  <path d="M530 206 V114" fill="none" stroke="#B97A2A" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#gold)"/>
+  <text x="542" y="138" font-size="13.5" fill="#7A4E14">License check</text>
+  <text x="542" y="156" font-size="13.5" fill="#7A4E14">and updates</text>
+
+  <path d="M254 250 H346" fill="none" stroke="#1F5673" stroke-width="2.5" marker-start="url(#ink)" marker-end="url(#ink)"/>
+  <text x="140" y="322" text-anchor="middle" font-size="13.5" fill="#1F5673">3. Work with your invoices,</text>
+  <text x="140" y="340" text-anchor="middle" font-size="13.5" fill="#1F5673">signed in with your PIN</text>
+
+  <path d="M614 250 H706" fill="none" stroke="#1F5673" stroke-width="2.5" marker-end="url(#ink)"/>
+  <text x="820" y="322" text-anchor="middle" font-size="13.5" fill="#1F5673">Read-only access</text>
+  <text x="820" y="340" text-anchor="middle" font-size="13.5" fill="#1F5673">with your KSeF token</text>
+</svg>
