@@ -10,13 +10,8 @@
     {
       "name": "ksef-cloud",
       "description": "Read KSeF invoices and follow new invoices through your own Cloudflare Worker.",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/rchehd/ksef-connector.git",
-        "path": "plugins/ksef-cloud",
-        "ref": "v0.1.0",
-        "sha": "140e3eef1a2055b78b73e2418a9bf54ea0b6ca07"
-      }
+      "version": "0.2.0",
+      "source": "./plugins/ksef-cloud"
     }
   ]
 }
