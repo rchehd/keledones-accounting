@@ -7,10 +7,25 @@
 
 # Keledones Accounting
 
-Plugins that connect Claude Code and Codex to Polish accounting systems. Each plugin lives in its own repository; this
-repository holds only the catalogs.
+Plugins that connect Claude Code and Codex to Polish accounting systems. Each plugin is developed in its own
+repository. Plugins from public repositories are listed here at their release tag; plugins from private repositories are
+copied into `plugins/<name>/`.
 
-No plugins are published yet.
+## Plugins
+
+| Plugin | What it does |
+| --- | --- |
+| `ksef-cloud` | Reads your KSeF invoices through your own Cloudflare Worker: lists and opens invoices, marks them as paid and reports new incoming invoices. Setup runs in the chat and needs a free Cloudflare account. Includes a 30-day trial; after that it needs a license key, which you can request from the plugin settings. |
+
+### ksef-cloud in ChatGPT or Claude on the web
+
+The web apps cannot install plugins, so add the connectors by hand:
+
+1. Add a custom connector with the address `https://ksef-deployment-wizard.keledones.workers.dev/mcp` and ask the chat
+   to connect KSeF. The setup widget helps you create a Cloudflare access token, deploys your Worker and shows its
+   connector address.
+2. Add a second custom connector with that address and sign in with the PIN you chose during setup.
+3. Ask the chat to open KSeF Connector settings and add your KSeF token or certificate.
 
 ## Install
 
