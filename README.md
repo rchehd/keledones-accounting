@@ -15,11 +15,18 @@ copied into `plugins/<name>/`.
 
 | Plugin | What it does |
 | --- | --- |
+| [`betterfly-connector`](plugins/betterfly-connector/README.md) | Works with your Comarch Betterfly invoices: finds sales and incoming invoices, prepares and copies drafts in PLN, downloads printouts and records payments. It cannot confirm invoices or send them to KSeF. Free and unofficial, with nothing to deploy. The first 30 days need no license key; after that, request one from the connector settings. |
 | `ksef-cloud` | Reads your KSeF invoices through your own Cloudflare Worker: lists and opens invoices, marks them as paid and reports new incoming invoices. Setup runs in the chat and needs a free Cloudflare account. Includes a 30-day trial; after that it needs a license key, which you can request from the plugin settings. |
 
-### ksef-cloud in ChatGPT or Claude on the web
+The ChatGPT and Claude web apps cannot install plugins, so add the connectors by hand as described below.
 
-The web apps cannot install plugins, so add the connectors by hand:
+### betterfly-connector in ChatGPT or Claude on the web
+
+1. Add a custom connector with the address `https://betterfly-connector.keledones.workers.dev/mcp` and sign in. Leave the
+   license key empty to start with the free 30 days.
+2. Ask the chat to open Betterfly Connector settings and enter your Betterfly API key there, not in the chat.
+
+### ksef-cloud in ChatGPT or Claude on the web
 
 1. Add a custom connector with the address `https://ksef-deployment-wizard.keledones.workers.dev/mcp` and ask the chat
    to connect KSeF. The setup widget helps you create a Cloudflare access token, deploys your Worker and shows its
