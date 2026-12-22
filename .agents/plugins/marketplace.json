@@ -5,6 +5,16 @@
   },
   "plugins": [
     {
+      "name": "betterfly-connector",
+      "version": "0.1.0",
+      "source": "./plugins/betterfly-connector",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "ksef-cloud",
       "version": "0.2.0",
       "source": "./plugins/ksef-cloud",

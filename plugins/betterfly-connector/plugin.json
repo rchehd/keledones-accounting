@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "betterfly-connector",
+  "version": "0.1.0",
+  "description": "Find, draft and download Comarch Betterfly invoices and record their payments from chat. Unofficial, not affiliated with Comarch.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Betterfly Connector",
+        "shortDescription": "Comarch Betterfly invoices from chat",
+        "category": "Productivity",
+        "defaultPrompt": "Open Betterfly Connector settings.",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}

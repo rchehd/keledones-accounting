@@ -1,0 +1,17 @@
+{
+  "name": "betterfly-connector",
+  "displayName": "Betterfly Connector",
+  "version": "0.1.0",
+  "description": "Find, draft and download Comarch Betterfly invoices and record their payments from chat. Unofficial, not affiliated with Comarch.",
+  "author": {
+    "name": "Roman Chekhaniuk"
+  },
+  "icon": "./assets/logo.png",
+  "repository": "https://github.com/rchehd/keledones-accounting",
+  "keywords": [
+    "betterfly",
+    "invoices",
+    "poland",
+    "accounting"
+  ]
+}
