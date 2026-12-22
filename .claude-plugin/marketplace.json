@@ -8,6 +8,12 @@
   },
   "plugins": [
     {
+      "name": "betterfly-connector",
+      "description": "Find, draft and download Comarch Betterfly invoices and record their payments from chat. Unofficial, not affiliated with Comarch.",
+      "version": "0.1.0",
+      "source": "./plugins/betterfly-connector"
+    },
+    {
       "name": "ksef-cloud",
       "description": "Read KSeF invoices and follow new invoices through your own Cloudflare Worker.",
       "version": "0.2.0",

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1F5673"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" rx="16" fill="#FFFFFF"/>
+
+  <rect x="30" y="85" width="220" height="90" rx="12" fill="#EAF2F6" stroke="#1F5673" stroke-width="2"/>
+  <text x="140" y="123" text-anchor="middle" font-size="19" font-weight="600" fill="#1F5673">Your chat</text>
+  <text x="140" y="150" text-anchor="middle" font-size="14" fill="#36586B">ChatGPT, Claude or Codex</text>
+  <text x="140" y="204" text-anchor="middle" font-size="13.5" fill="#1F5673">You ask about invoices.</text>
+  <text x="140" y="223" text-anchor="middle" font-size="13.5" fill="#1F5673">Keys go into the settings panel,</text>
+  <text x="140" y="242" text-anchor="middle" font-size="13.5" fill="#1F5673">never into the chat</text>
+
+  <rect x="330" y="30" width="300" height="340" rx="14" fill="#F6F9FB" stroke="#1F5673" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="480" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#1F5673">Shared service run by Keledones</text>
+  <rect x="350" y="85" width="260" height="90" rx="10" fill="#1F5673"/>
+  <text x="480" y="123" text-anchor="middle" font-size="18" font-weight="600" fill="#FFFFFF">Betterfly Connector</text>
+  <text x="480" y="150" text-anchor="middle" font-size="14" fill="#CFE3EC">passes invoices through</text>
+  <path d="M480 178 V226" fill="none" stroke="#1F5673" stroke-width="2" marker-end="url(#ink)"/>
+  <rect x="350" y="230" width="260" height="112" rx="10" fill="#FBF1E3" stroke="#D99A43" stroke-width="2"/>
+  <text x="480" y="263" text-anchor="middle" font-size="16" font-weight="600" fill="#7A4E14">Database</text>
+  <text x="480" y="290" text-anchor="middle" font-size="13.5" fill="#7A4E14">Your Betterfly key, encrypted</text>
+  <text x="480" y="309" text-anchor="middle" font-size="13.5" fill="#7A4E14">with AES-256-GCM.</text>
+  <text x="480" y="328" text-anchor="middle" font-size="13.5" fill="#7A4E14">No invoices are stored</text>
+
+  <rect x="710" y="85" width="220" height="90" rx="12" fill="#FFFFFF" stroke="#1F5673" stroke-width="2"/>
+  <text x="820" y="123" text-anchor="middle" font-size="19" font-weight="600" fill="#1F5673">Betterfly</text>
+  <text x="820" y="150" text-anchor="middle" font-size="14" fill="#36586B">your Comarch account</text>
+  <text x="820" y="204" text-anchor="middle" font-size="13.5" fill="#1F5673">New invoices stay drafts.</text>
+  <text x="820" y="223" text-anchor="middle" font-size="13.5" fill="#1F5673">You confirm invoices and send</text>
+  <text x="820" y="242" text-anchor="middle" font-size="13.5" fill="#1F5673">them to KSeF in Betterfly</text>
+
+  <path d="M254 130 H346" fill="none" stroke="#1F5673" stroke-width="2.5" marker-start="url(#ink)" marker-end="url(#ink)"/>
+  <path d="M614 130 H706" fill="none" stroke="#1F5673" stroke-width="2.5" marker-start="url(#ink)" marker-end="url(#ink)"/>
+</svg>
